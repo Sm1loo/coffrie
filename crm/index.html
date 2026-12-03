@@ -1,0 +1,547 @@
+<!doctype html>
+<!-- CRM1C_UI_Телефон · версия 1.0 · 2026-12-03 · демонстрационный интерфейс CRM для телефона: данные вымышленные, с 1С не связан -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CRM">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>CRM Автопрестиж</title>
+<style>
+/* ===== Переменные и базовые стили ===== */
+:root{--primary:#f05a28;--dark:#d43f11;--light:#ffebd6;--bg:#eef2f5;--card:#ffffff;--border:#dbe2e6;--soft:#edf1f3;--text:#1f2937;--text2:#475569;--muted:#707f8a;--good:#15803d;--good-bg:#e6f6ec;--warn:#92610a;--warn-bg:#fff4d6;--bad:#c83d2c;--bad-bg:#fde8e5;--bar:#f05a28;--track:#eef2f6;--hover:#fff8f4}
+[data-theme="dark"]{--primary:#f26a3d;--dark:#ff8a5c;--light:#3a2418;--bg:#12161b;--card:#1b2128;--border:#2c353f;--soft:#252d36;--text:#eef2f6;--text2:#c3ccd6;--muted:#8d9aa7;--good:#6fd391;--good-bg:#16301f;--warn:#f0c56a;--warn-bg:#33280f;--bad:#ff8d7e;--bad-bg:#3b1b17;--bar:#f26a3d;--track:#252d36;--hover:#222a33}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:14px}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+button>*{pointer-events:none}
+svg{display:block}
+
+/* ===== Каркас: шапка, прокручиваемое содержимое, нижнее меню ===== */
+.app{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:0;bottom:0;max-width:520px;margin:0 auto;background:var(--bg)}
+.top{display:flex;flex:0 0 auto;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;border-bottom:1px solid var(--border);background:var(--card)}
+.logo{width:30px;height:30px;margin-right:10px}
+.top h1{flex:1 1 auto;min-width:0;margin:0;font-size:16px;line-height:1.2}
+.top h1 small{display:block;overflow:hidden;color:var(--muted);font-size:11px;font-weight:600;white-space:nowrap;text-overflow:ellipsis}
+.icon-btn{display:flex;flex:0 0 36px;align-items:center;justify-content:center;width:36px;height:36px;margin-left:6px;padding:0;border:1px solid var(--border);border-radius:10px;background:var(--card)}
+.icon-btn:hover,.icon-btn:active{border-color:var(--primary);background:var(--hover);color:var(--dark)}
+.icon-btn svg{width:17px;height:17px}
+.demo-line{flex:0 0 auto;padding:5px 14px;background:var(--warn-bg);color:var(--warn);font-size:11px;font-weight:700;text-align:center}
+.view{flex:1 1 auto;min-height:0;padding:12px 12px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.nav{display:flex;flex:0 0 auto;padding:4px 4px calc(env(safe-area-inset-bottom) + 4px);border-top:1px solid var(--border);background:var(--card)}
+.nav button{position:relative;display:flex;flex:1 1 0;flex-direction:column;align-items:center;min-width:0;padding:6px 0 4px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:10px;font-weight:700}
+.nav button svg{width:21px;height:21px;margin-bottom:3px}
+.nav button:hover,.nav button:active{background:var(--hover);color:var(--dark)}
+.nav button.on,.nav button.on:hover{background:var(--light);color:var(--dark)}
+.badge{position:absolute;top:2px;left:50%;min-width:17px;margin-left:5px;padding:0 5px;border-radius:9px;background:var(--primary);color:#fff;font-size:10px;line-height:17px}
+
+/* ===== Общие элементы ===== */
+.seg{display:flex;margin-bottom:12px;padding:3px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.seg button{flex:1 1 0;padding:8px 4px;border:0;border-radius:9px;background:transparent;color:var(--text2);font-size:12px;font-weight:700}
+.seg button:hover{background:var(--hover);color:var(--dark)}
+.seg button.on,.seg button.on:hover{background:var(--primary);color:#fff}
+.chips{display:flex;flex-wrap:nowrap;margin:0 -12px 10px;padding:0 12px 2px;overflow-x:auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;margin-right:6px;padding:7px 12px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text2);font-size:12px;font-weight:700;white-space:nowrap}
+.chip:hover{border-color:var(--primary);background:var(--hover);color:var(--dark)}
+.chip.on,.chip.on:hover{border-color:var(--primary);background:var(--light);color:var(--dark)}
+.card{margin-bottom:10px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.card h2{margin:0 0 10px;font-size:13px}
+.card h2 small{display:block;margin-top:2px;color:var(--muted);font-size:11px;font-weight:600}
+button.card{display:block;width:100%;text-align:left}
+button.card:hover,button.card:active{border-color:var(--primary);background:var(--hover)}
+.row{display:flex;align-items:center;justify-content:space-between}
+.grow{flex:1 1 auto;min-width:0}
+.muted{color:var(--muted);font-size:12px}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--track);color:var(--text2);font-size:11px;font-weight:700;white-space:nowrap}
+.tag.good{background:var(--good-bg);color:var(--good)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.title{margin:5px 0 3px;font-size:14px;font-weight:800;line-height:1.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid var(--border);border-radius:10px;background:var(--card);font-size:13px;font-weight:800}
+.btn:hover,.btn:active{border-color:var(--primary);background:var(--hover);color:var(--dark)}
+.btn.primary{border-color:var(--primary);background:var(--primary);color:#fff}
+.btn.primary:hover,.btn.primary:active{border-color:#d43f11;background:#d43f11;color:#fff}
+.btn.danger{color:var(--bad)}
+.btn.danger:hover,.btn.danger:active{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.btn.small{min-height:32px;padding:0 12px;font-size:12px}
+.actions{display:flex;margin-top:10px}
+.actions .btn{flex:1 1 0;margin-right:8px}
+.actions .btn:last-child{margin-right:0}
+.inp{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);font-size:16px;outline:none}
+.inp:hover{border-color:#f0ad8d}
+.inp:focus{border-color:var(--primary)}
+textarea.inp{height:76px;resize:none}
+.empty{padding:26px 10px;color:var(--muted);font-size:13px;text-align:center}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--soft);font-size:13px}
+.kv:last-child{border-bottom:0}
+.kv span{margin-right:12px;color:var(--muted)}
+.kv b{text-align:right}
+
+/* ===== Сводка: показатели и графики ===== */
+.hero b{display:block;margin:2px 0;font-size:30px;letter-spacing:-.5px}
+.delta{font-size:12px;font-weight:700}
+.delta.up{color:var(--good)}
+.delta.down{color:var(--bad)}
+.tiles{display:flex;flex-wrap:wrap;margin:0 -5px}
+.tile{flex:1 1 40%;margin:0 5px 10px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card);text-align:left}
+button.tile:hover,button.tile:active{border-color:var(--primary);background:var(--hover)}
+.tile b{display:block;margin:2px 0;font-size:21px}
+.tile span{display:block;color:var(--muted);font-size:11px;font-weight:700}
+.cols{display:flex;align-items:flex-end;height:124px;border-bottom:1px solid var(--border)}
+.col{display:flex;flex:1 1 0;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;margin:0 1px;padding:0;border:0;background:transparent}
+.col i{display:block;width:100%;max-width:26px;border-radius:4px 4px 0 0;background:var(--bar)}
+.col em{margin-bottom:3px;color:var(--text2);font-size:10px;font-style:normal;font-weight:700;white-space:nowrap}
+.col:hover i,.col.on i{background:var(--dark)}
+.axis{display:flex;margin-top:4px}
+.axis span{flex:1 1 0;color:var(--muted);font-size:10px;text-align:center}
+.picked{min-height:18px;margin-top:6px;color:var(--text2);font-size:12px;text-align:center}
+.bar-row{margin-bottom:9px}
+.bar-row:last-child{margin-bottom:0}
+.bar-row .row{margin-bottom:4px;font-size:12px}
+.bar-row b{margin-left:10px;white-space:nowrap}
+.track{height:8px;border-radius:4px;background:var(--track)}
+.track i{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--bar)}
+
+/* ===== Страница поверх вкладок и окно подтверждения ===== */
+.page{display:none;flex-direction:column;position:absolute;left:0;right:0;top:0;bottom:0;z-index:20;background:var(--bg)}
+.page.on{display:flex}
+.page .view{padding-bottom:12px}
+.page-foot{flex:0 0 auto;padding:8px 12px calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid var(--border);background:var(--card)}
+.page-foot .actions{margin-top:0}
+.pos{display:flex;align-items:center;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--soft);background:transparent;text-align:left}
+.pos:last-child{border-bottom:0}
+.pos:hover,.pos:active{background:var(--hover)}
+.pos i{position:relative;flex:0 0 20px;width:20px;height:20px;margin-right:10px;border:2px solid var(--border);border-radius:6px}
+.pos.on i{border-color:var(--primary);background:var(--primary)}
+.pos.on i:after{content:"";position:absolute;left:5px;top:1px;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pos b{margin-left:10px;white-space:nowrap}
+.pos small{display:block;color:var(--muted);font-size:11px}
+.ov{display:none;position:absolute;left:0;right:0;top:0;bottom:0;z-index:30;align-items:flex-end;background:rgba(15,23,32,.45)}
+.ov.on{display:flex}
+.sheet{position:relative;width:100%;max-height:85%;padding:16px 14px calc(env(safe-area-inset-bottom) + 14px);overflow-y:auto;border-radius:16px 16px 0 0;background:var(--card)}
+.sheet h3{margin:0 40px 8px 0;font-size:15px}
+.close{position:absolute;right:10px;top:10px;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:var(--track);color:var(--muted);font-size:20px;line-height:30px}
+.close:hover,.close:active{background:#fde8e5;color:#c83d2c}
+.err{min-height:16px;margin-top:4px;color:var(--bad);font-size:12px;font-weight:700}
+.toast{position:absolute;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:40;padding:12px 14px;border-radius:12px;background:#1f2937;color:#fff;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.lock{width:13px;height:13px;margin-left:6px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+    <div class="top">
+        <svg class="logo" id="ui_logo" viewBox="4.05 2.65 78 78" aria-hidden="true"></svg>
+        <h1>АВТОПРЕСТИЖ<small id="ui_subtitle"></small></h1>
+        <button type="button" class="icon-btn" id="ui_theme" title="Светлая / тёмная тема"></button>
+    </div>
+    <div class="demo-line">Демонстрация: все люди, автомобили и цифры вымышленные</div>
+    <div class="view" id="ui_view"></div>
+    <div class="nav" id="ui_nav"></div>
+    <div class="page" id="ui_page">
+        <div class="top"><button type="button" class="icon-btn" id="ui_back" title="Назад" style="margin:0 10px 0 0"></button><h1 id="ui_page_title"></h1></div>
+        <div class="view" id="ui_page_view"></div>
+        <div class="page-foot" id="ui_page_foot"></div>
+    </div>
+    <div class="ov" id="ui_ov"><div class="sheet" id="ui_sheet"></div></div>
+    <div class="toast" id="ui_toast"></div>
+</div>
+<script>
+// ===== Данные страницы (вымышленные) =====
+var BLADE = 'M60.42 33.08C60.01 32.34 58.84 30.11 57.99 28.61C57.14 27.11 56.32 25.49 55.3 24.07C54.28 22.64 53.12 21.28 51.86 20.05C50.61 18.82 49.21 17.72 47.79 16.69C46.36 15.67 44.87 14.68 43.3 13.9C41.74 13.11 40.06 12.47 38.38 11.98C36.7 11.48 34.95 11.12 33.21 10.92C31.47 10.73 29.67 10.87 27.93 10.81C26.18 10.75 23.61 10.62 22.75 10.58C23.63 9.98 26.13 7.94 28.05 6.98C29.97 6.03 32.13 5.28 34.27 4.85C36.4 4.43 38.69 4.27 40.85 4.42C43.02 4.57 45.27 4.97 47.28 5.77C49.29 6.56 51.26 7.78 52.92 9.17C54.58 10.56 56.1 12.27 57.25 14.1C58.4 15.94 59.18 18.09 59.82 20.18C60.45 22.26 60.96 24.47 61.06 26.62C61.16 28.77 60.52 32.01 60.42 33.08Z';
+var PERIODS = {
+    today: { name: 'Сегодня', money: 1284000, prev: 1126000, orders: 14, leads: 37, conv: 28, missed: 4, labels: ['9', '11', '13', '15', '17', '19'], series: [96, 214, 318, 262, 289, 105],
+        funnel: [37, 24, 17, 11, 6], dirs: [412000, 590000, 238000, 44000] },
+    week: { name: 'Неделя', money: 8765000, prev: 9340000, orders: 86, leads: 231, conv: 31, missed: 11, labels: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], series: [1180, 1420, 1284, 1610, 1745, 986, 540],
+        funnel: [231, 162, 118, 79, 52], dirs: [2640000, 4110000, 1710000, 305000] },
+    month: { name: 'Месяц', money: 36420000, prev: 33180000, orders: 352, leads: 944, conv: 33, missed: 38, labels: ['1 нед', '2 нед', '3 нед', '4 нед'], series: [8120, 9430, 8765, 10105],
+        funnel: [944, 668, 497, 341, 233], dirs: [11200000, 17050000, 6890000, 1280000] }
+};
+var FUNNEL = ['Обращения', 'Взяты в работу', 'Записаны или приехали', 'Заказ-наряд или договор', 'Сделка'];
+var DIRS = ['Сервис', 'Новые автомобили', 'Автомобили с пробегом', 'КСО: вознаграждение'];
+var MANAGERS = [['Менеджер А', 'Сервис', 24, 41], ['Менеджер Б', 'Сервис', 19, 33], ['Менеджер В', 'Новые', 9, 29], ['Менеджер Г', 'С пробегом', 7, 22]];
+
+var KINDS = { warranty: ['Гарантия', 'warn'], discount: ['Скидка', 'bad'], buyout: ['Выкуп', ''], supply: ['Закупка', ''] };
+var APPROVALS = [
+    { id: 1, kind: 'warranty', title: 'Стук в передней подвеске', who: 'Мастер-приёмщик А', age: '2 ч', client: 'Комаров Илья', car: 'Haval Jolion, 38 420 км', sheet: 'РЛ00041', sum: 16300,
+        note: 'Люфт подшипника ступицы справа, гарантия до 150 000 км.', positions: [['Замена подшипника ступицы', 'работа', 4200], ['Подшипник ступицы', 'деталь, 1 шт.', 6800], ['Замена стоек стабилизатора', 'работа', 1900], ['Стойка стабилизатора', 'деталь, 2 шт.', 3400]] },
+    { id: 2, kind: 'warranty', title: 'Не включается мультимедиа', who: 'Мастер-приёмщик Б', age: '5 ч', client: 'Быстрова Анна', car: 'Chery Tiggo 7, 12 060 км', sheet: 'РЛ00047', sum: 41000,
+        note: 'Блок не реагирует после сброса, предохранители в норме.', positions: [['Диагностика мультимедиа', 'работа', 2400], ['Блок мультимедиа', 'деталь, 1 шт.', 38600]] },
+    { id: 3, kind: 'discount', title: 'Скидка 90 000 ₽ на новый автомобиль', who: 'Менеджер В', age: '40 мин', client: 'Тарасов Олег', car: 'Geely Atlas', sheet: 'НБ-0091', sum: 90000,
+        rows: [['Цена автомобиля', '2 650 000 ₽'], ['Запрошенная скидка', '90 000 ₽ (3,4 %)'], ['Лимит менеджера', '50 000 ₽'], ['Прибыль после скидки', '142 000 ₽']], note: 'Клиент сравнивает с другим салоном, берёт КАСКО и кредит.' },
+    { id: 4, kind: 'discount', title: 'Скидка 15 % на работы', who: 'Менеджер А', age: '1 ч', client: 'Зорина Вера', car: 'Kia Rio, 64 000 км', sheet: 'РЛ00052', sum: 2790,
+        rows: [['Работы', '18 600 ₽'], ['Скидка', '2 790 ₽ (15 %)'], ['Лимит менеджера', '10 %'], ['К оплате за работы', '15 810 ₽']], note: 'Повторный ремонт по жалобе клиента.' },
+    { id: 5, kind: 'buyout', title: 'Цена выкупа 940 000 ₽', who: 'Оценщик А', age: 'вчера', client: 'Орехов Максим', car: 'Volkswagen Polo 2019', sheet: 'ВК-0045', sum: 940000,
+        rows: [['Рыночная цена', '1 060 000 ₽'], ['Предлагаем клиенту', '940 000 ₽'], ['Подготовка к продаже', '31 000 ₽'], ['Ожидаемая прибыль', '89 000 ₽']], note: 'Один владелец, окрашено левое крыло.' },
+    { id: 6, kind: 'supply', title: 'Предоплата поставщику', who: 'Кладовщик А', age: '3 ч', client: 'Фадеев Игорь', car: 'Haval M6', sheet: 'РЛ00039', sum: 25350,
+        rows: [['Заказ поставщику', '84 500 ₽'], ['Предоплата 30 %', '25 350 ₽'], ['Срок поставки', '12.12.2026'], ['Внесено клиентом', '40 000 ₽']], note: 'Деталь под заказ, клиент предупреждён о сроке.' }
+];
+var CONTROL = {
+    calls: ['Пропущенные', 'Звонки без ответа, по которым ещё не перезвонили', [['Не определён', '+7 (900) 000-21-07 · 11:42', 'Сервис', 'bad', 'Позвонить'], ['Зорина Вера', '+7 (900) 000-04-13 · 10:15', 'Новые', 'bad', 'Позвонить'], ['Не определён', '+7 (900) 000-33-18 · 09:03', 'Сервис', 'bad', 'Позвонить'], ['Носков Артур', '+7 (900) 000-02-02 · вчера', 'С пробегом', 'bad', 'Позвонить']]],
+    risk: ['Лиды в риске', 'Высокая оценка вероятности сделки, а движения нет', [['Лаврова Инна', 'Тест-драйв, без контакта 3 дня · Менеджер В', '68 %', 'warn', 'Напомнить'], ['Гаврилов Пётр', 'Подбор авто, задача просрочена · Менеджер Г', '55 %', 'warn', 'Напомнить'], ['Денисов Роман', 'Ремонт ходовой, свободный лид · никто не взял', '47 %', 'bad', 'Назначить']]],
+    tasks: ['Задачи', 'Просроченные задачи по отделам', [['Подготовить расчёт КАСКО', 'КСО · Кредитный специалист А', '1 день', 'bad', 'Напомнить'], ['Перезвонить после ТО', 'Сервис · Менеджер Б', '2 дня', 'bad', 'Напомнить'], ['Оценить автомобиль по Trade-In', 'С пробегом · Оценщик А', '4 ч', 'warn', 'Напомнить']]],
+    stock: ['Склад', 'Что задерживает ремонт', [['РЛ00039 · Haval M6', 'Ждём поставку, срок 12.12', 'в срок', 'good', 'Открыть'], ['РЛ00044 · Kia Ceed', 'Поставка просрочена на 2 дня', 'просрочено', 'bad', 'Открыть'], ['РЛ00050 · Lada Vesta', 'Заявка на сборку не взята 3 ч', 'ждёт', 'warn', 'Напомнить']]],
+    service: ['Сервис сегодня', 'Записи и заказ-наряды на сегодня', [['Записано автомобилей', '21, приехали 15', '71 %', '', ''], ['В работе', '9 заказ-нарядов', 'идёт', 'warn', ''], ['Выполнены, не выданы', '3 автомобиля', 'ждут', 'warn', ''], ['Загрузка цеха №1', '6 постов из 8', '75 %', 'good', '']]]
+};
+var CLIENTS = [
+    { name: 'Тарасов Олег', phone: '+7 (900) 000-00-91', tags: [['Постоянный клиент', 'good']], cars: ['Lada Vesta 2018 · К091КК163', 'Geely Atlas (оформляется)'], sheets: [['НБ-0091', 'Новые: смежные направления', 'warn'], ['КСО-0407', 'КСО: ждём документы', 'warn'], ['РЛ00031', 'Сервис: завершён', 'good']], spent: '184 600 ₽' },
+    { name: 'Комаров Илья', phone: '+7 (900) 000-00-98', tags: [['Новый клиент', 'warn']], cars: ['Haval Jolion · А098ВС163'], sheets: [['РЛ00041', 'Сервис: ждём согласование гарантии', 'warn'], ['НБ-0098', 'Новые: тест-драйв', '']], spent: '12 400 ₽' },
+    { name: 'Зорина Вера', phone: '+7 (900) 000-04-13', tags: [['Постоянный клиент', 'good']], cars: ['Kia Rio · В413ВС163'], sheets: [['РЛ00052', 'Сервис: в работе', 'warn'], ['КСО-0413', 'КСО: консультация', '']], spent: '96 200 ₽' },
+    { name: 'Миронова Елена', phone: '+7 (900) 000-00-83', tags: [['Выдача 06.12', 'good']], cars: ['Haval M6 (выдача)'], sheets: [['НБ-0083', 'Новые: выдача', 'good'], ['КСО-0388', 'КСО: подписание', 'good']], spent: '2 390 000 ₽' }
+];
+var IDEAS = [
+    ['Уведомления на телефон', 'Новое согласование, пропущенный звонок, просрочка: сообщение приходит само'],
+    ['Фото приёмки и повреждений', 'Снимок с телефона сразу в рабочий лист; страница загрузки по QR уже есть'],
+    ['Мои заказ-наряды (мастер)', 'Что в работе, отметка «выполнено», комментарий и фото'],
+    ['Склад: сканер штрихкодов', 'Приёмка и сборка запчастей камерой телефона'],
+    ['Запись клиента на сервис', 'Свободное время мастеров и запись по звонку на ходу'],
+    ['Разбор звонков ИИ', 'Оценка разговоров, ошибки менеджеров, прослушивание записи'],
+    ['Планы и выполнение', 'План месяца по отделам и сотрудникам, прогноз'],
+    ['Пролонгация страховок', 'Полисы, заканчивающиеся в ближайшие 45 дней']
+];
+</script>
+<script>
+// ===== Основная логика =====
+(function () {
+    var ICONS = {
+        summary: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', approve: '<path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="4"/>', control: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
+        clients: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>', more: '<path d="M5 12h.5M12 12h.5M19 12h.5"/>', back: '<path d="M15 5l-7 7 7 7"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/>', moon: '<path d="M20 14.500A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/>',
+        lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
+    };
+    var TABS = [['summary', 'Сводка'], ['approve', 'Согласования'], ['control', 'Контроль'], ['clients', 'Клиенты'], ['more', 'Ещё']];
+    var state = { tab: 'summary', period: 'today', picked: -1, kind: 'all', done: false, control: 'calls', query: '', open: null, checks: [], comment: '' }, toastTimer;
+
+    function byId(id) { return document.getElementById(id); }
+    function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function svg(name, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + '</svg>'; }
+    function group(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function money(n) { return group(n) + ' ₽'; }
+    function short(n) { return n >= 1000000 ? (n / 1000000).toFixed(1).replace('.', ',') + ' млн' : Math.round(n / 1000) + ' тыс'; }
+    function toast(text) { var t = byId('ui_toast'); t.textContent = text; t.className = 'toast on'; window.clearTimeout(toastTimer); toastTimer = window.setTimeout(function () { t.className = 'toast'; }, 2600); }
+    function seg(id, list, current) { return '<div class="seg">' + list.map(function (x) { return '<button type="button" id="' + id + '" data-v="' + x[0] + '"' + (x[0] === current ? ' class="on"' : '') + '>' + x[1] + '</button>'; }).join('') + '</div>'; }
+    function chips(id, list, current) { return '<div class="chips">' + list.map(function (x) { return '<button type="button" class="chip' + (x[0] === current ? ' on' : '') + '" id="' + id + '" data-v="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>'; }
+    function bars(names, values, format) {
+        var max = Math.max.apply(null, values);
+        return names.map(function (n, i) { return '<div class="bar-row"><div class="row"><span class="grow">' + esc(n) + '</span><b>' + format(values[i], i) + '</b></div><div class="track"><i style="width:' + Math.max(2, values[i] / max * 100) + '%"></i></div></div>'; }).join('');
+    }
+    function waiting() { return APPROVALS.filter(function (a) { return !a.decision; }); }
+
+    // ===== Экраны =====
+    function summaryView() {
+        var p = PERIODS[state.period], diff = (p.money - p.prev) / p.prev * 100, max = Math.max.apply(null, p.series), cols = '', i;
+        for (i = 0; i < p.series.length; i++) cols += '<button type="button" class="col' + (state.picked === i ? ' on' : '') + '" id="ui_col" data-v="' + i + '">' + (p.series[i] === max ? '<em>' + group(p.series[i]) + '</em>' : '') + '<i style="height:' + Math.round(p.series[i] / max * 100) + 'px"></i></button>';
+        return seg('ui_period', [['today', 'Сегодня'], ['week', 'Неделя'], ['month', 'Месяц']], state.period) +
+            '<div class="card hero"><div class="muted">Выручка по всем направлениям</div><b>' + money(p.money) + '</b><span class="delta ' + (diff >= 0 ? 'up' : 'down') + '">' + (diff >= 0 ? '▲ +' : '▼ ') + diff.toFixed(1).replace('.', ',') + ' % к прошлому периоду</span></div>' +
+            '<div class="tiles"><div class="tile"><span>Закрыто заказ-нарядов</span><b>' + p.orders + '</b></div><div class="tile"><span>Новые обращения</span><b>' + p.leads + '</b></div>' +
+            '<div class="tile"><span>Доходят до сделки</span><b>' + p.conv + ' %</b></div><button type="button" class="tile" id="ui_to_calls"><span>Пропущенные без перезвона</span><b style="color:var(--bad)">' + p.missed + '</b></button></div>' +
+            '<div class="card"><h2>Выручка по времени<small>тысяч рублей; нажмите на столбец</small></h2><div class="cols">' + cols + '</div><div class="axis">' + p.labels.map(function (l) { return '<span>' + l + '</span>'; }).join('') + '</div><div class="picked">' + (state.picked >= 0 ? p.labels[state.picked] + ': ' + money(p.series[state.picked] * 1000) : '') + '</div></div>' +
+            '<div class="card"><h2>Путь обращения<small>сколько дошло до каждого шага</small></h2>' + bars(FUNNEL, p.funnel, function (v) { return group(v) + ' · ' + Math.round(v / p.funnel[0] * 100) + ' %'; }) + '</div>' +
+            '<div class="card"><h2>По направлениям</h2>' + bars(DIRS, p.dirs, short) + '</div>' +
+            '<div class="card"><h2>Сотрудники<small>сделки за месяц и доля доведённых обращений</small></h2>' + MANAGERS.map(function (m) { return '<div class="kv"><span>' + esc(m[0] + ' · ' + m[1]) + '</span><b>' + m[2] + ' · ' + m[3] + ' %</b></div>'; }).join('') + '</div>';
+    }
+    function approveView() {
+        var list = APPROVALS.filter(function (a) { return !!a.decision === state.done && (state.kind === 'all' || a.kind === state.kind); });
+        var count = function (k) { return waiting().filter(function (a) { return k === 'all' || a.kind === k; }).length; };
+        var filters = [['all', 'Все'], ['warranty', 'Гарантия (ИПГ)'], ['discount', 'Скидки'], ['buyout', 'Выкуп'], ['supply', 'Закупки']].map(function (f) { return [f[0], f[1] + (state.done ? '' : ' · ' + count(f[0]))]; });
+        return seg('ui_done', [['0', 'Ждут решения'], ['1', 'Решённые']], state.done ? '1' : '0') + chips('ui_kind', filters, state.kind) +
+            (list.length ? list.map(function (a) {
+                return '<button type="button" class="card" id="ui_approval" data-v="' + a.id + '"><div class="row"><span class="tag ' + KINDS[a.kind][1] + '">' + KINDS[a.kind][0] + '</span><span class="muted">' + a.age + '</span></div><div class="title">' + esc(a.title) + '</div><div class="muted">' + esc(a.client + ' · ' + a.car) + '</div>' +
+                    '<div class="row" style="margin-top:8px"><span class="muted">' + esc(a.who + ' · ' + a.sheet) + '</span>' + (a.decision ? '<span class="tag ' + a.decision[1] + '">' + a.decision[0] + '</span>' : '<b>' + money(a.sum) + '</b>') + '</div></button>';
+            }).join('') : '<div class="empty">' + (state.done ? 'Решённых пока нет' : 'Всё согласовано') + '</div>');
+    }
+    function controlView() {
+        var block = CONTROL[state.control];
+        return chips('ui_control', Object.keys(CONTROL).map(function (k) { return [k, CONTROL[k][0]]; }), state.control) + '<div class="muted" style="margin-bottom:10px">' + esc(block[1]) + '</div>' +
+            block[2].map(function (r) { return '<div class="card"><div class="row"><div class="grow"><div class="title" style="margin-top:0">' + esc(r[0]) + '</div><div class="muted">' + esc(r[1]) + '</div></div><span class="tag ' + r[3] + '" style="margin-left:8px">' + esc(r[2]) + '</span></div>' + (r[4] ? '<div class="actions"><button type="button" class="btn small" id="ui_do" data-v="' + esc(r[4]) + '">' + esc(r[4]) + '</button></div>' : '') + '</div>'; }).join('');
+    }
+    function clientsList() {
+        var q = state.query.toLowerCase().replace(/^\s+|\s+$/g, ''), digits = q.replace(/\D/g, '');
+        if (q.length < 3) return '<div class="empty">Введите не меньше 3 символов: фамилию, телефон, номер автомобиля или листа</div>';
+        var found = CLIENTS.map(function (c, i) { return [c, i]; }).filter(function (x) {
+            var c = x[0], text = (c.name + ' ' + c.cars.join(' ') + ' ' + c.sheets.map(function (s) { return s[0]; }).join(' ')).toLowerCase();
+            return text.indexOf(q) >= 0 || (digits.length >= 3 && c.phone.replace(/\D/g, '').indexOf(digits) >= 0);
+        });
+        return found.length ? found.map(function (x) { return '<button type="button" class="card" id="ui_client" data-v="' + x[1] + '"><div class="title" style="margin-top:0">' + esc(x[0].name) + '</div><div class="muted">' + esc(x[0].phone + ' · ' + x[0].cars[0]) + '</div></button>'; }).join('') : '<div class="empty">Никого не нашлось</div>';
+    }
+    function clientsView() { return '<input type="search" class="inp" id="ui_search" placeholder="Клиент, телефон, номер, лист" autocomplete="off" value="' + esc(state.query) + '" style="margin-bottom:10px"><div id="ui_found">' + clientsList() + '</div><div class="muted" style="margin-top:8px;text-align:center">Для примера: Тарасов, 000-04-13, НБ-0083</div>'; }
+    function moreView() {
+        return '<div class="muted" style="margin-bottom:10px">Что ещё может быть удобно с телефона. Эти разделы пока не сделаны.</div>' +
+            IDEAS.map(function (x) { return '<button type="button" class="card" id="ui_idea" data-dev="' + esc(x[0]) + '" data-dev-text="' + esc(x[1]) + '"><div class="row"><div class="grow"><div class="title" style="margin-top:0">' + esc(x[0]) + '</div><div class="muted">' + esc(x[1]) + '</div></div>' + svg('lock', 'lock') + '</div></button>'; }).join('');
+    }
+    function draw(keep) {
+        var view = byId('ui_view'), top = view.scrollTop, name = '', i;
+        view.innerHTML = state.tab === 'summary' ? summaryView() : state.tab === 'approve' ? approveView() : state.tab === 'control' ? controlView() : state.tab === 'clients' ? clientsView() : moreView();
+        view.scrollTop = keep ? top : 0;
+        var html = '';
+        for (i = 0; i < TABS.length; i++) {
+            if (TABS[i][0] === state.tab) name = TABS[i][1];
+            html += '<button type="button" id="ui_tab" data-v="' + TABS[i][0] + '"' + (TABS[i][0] === state.tab ? ' class="on"' : '') + '>' + svg(TABS[i][0]) + '<span>' + TABS[i][1] + '</span>' + (TABS[i][0] === 'approve' && waiting().length ? '<span class="badge">' + waiting().length + '</span>' : '') + '</button>';
+        }
+        byId('ui_nav').innerHTML = html;
+        byId('ui_subtitle').textContent = name;
+    }
+
+    // ===== Страницы согласования и клиента =====
+    function approval(id) { return APPROVALS.filter(function (a) { return a.id === id; })[0]; }
+    function drawApproval() {
+        var a = approval(state.open.id), body = '<div class="card"><span class="tag ' + KINDS[a.kind][1] + '">' + KINDS[a.kind][0] + '</span><div class="title">' + esc(a.title) + '</div><div class="muted">' + esc(a.note) + '</div></div>' +
+            '<div class="card"><div class="kv"><span>Клиент</span><b>' + esc(a.client) + '</b></div><div class="kv"><span>Автомобиль</span><b>' + esc(a.car) + '</b></div><div class="kv"><span>Лист</span><b>' + esc(a.sheet) + '</b></div><div class="kv"><span>Просит</span><b>' + esc(a.who) + '</b></div></div>';
+        if (a.positions) {
+            var chosen = 0;
+            body += '<div class="card"><h2>Позиции<small>снимите отметку, если позиция не гарантийная</small></h2>' + a.positions.map(function (p, i) { if (state.checks[i]) chosen += p[2]; return '<button type="button" class="pos' + (state.checks[i] ? ' on' : '') + '" id="ui_pos" data-v="' + i + '"' + (a.decision ? ' disabled' : '') + '><i></i><span class="grow">' + esc(p[0]) + '<small>' + esc(p[1]) + '</small></span><b>' + money(p[2]) + '</b></button>'; }).join('') +
+                '<div class="kv" style="margin-top:4px"><span>По гарантии</span><b>' + money(chosen) + ' из ' + money(a.sum) + '</b></div></div>' +
+                '<button type="button" class="card" id="ui_photo" data-dev="Фото неисправности" data-dev-text="Фото из рабочего листа появятся в рабочей версии."><div class="row"><span class="grow">Фото и видео неисправности</span>' + svg('lock', 'lock') + '</div></button>';
+        } else body += '<div class="card">' + a.rows.map(function (r) { return '<div class="kv"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('') + '</div>';
+        if (a.decision) body += '<div class="card"><div class="row"><span>Решение</span><span class="tag ' + a.decision[1] + '">' + a.decision[0] + '</span></div>' + (a.reason ? '<div class="muted" style="margin-top:6px">' + esc(a.reason) + '</div>' : '') + '</div>';
+        byId('ui_page_title').innerHTML = 'Согласование<small>' + esc(a.sheet) + '</small>';
+        byId('ui_page_view').innerHTML = body;
+        byId('ui_page_foot').style.display = a.decision ? 'none' : '';
+        byId('ui_page_foot').innerHTML = '<div class="actions"><button type="button" class="btn danger" id="ui_reject">Отклонить</button><button type="button" class="btn primary" id="ui_accept">Согласовать</button></div>';
+    }
+    function drawClient() {
+        var c = CLIENTS[state.open.id];
+        byId('ui_page_title').innerHTML = esc(c.name) + '<small>' + esc(c.phone) + '</small>';
+        byId('ui_page_view').innerHTML = '<div class="card">' + c.tags.map(function (t) { return '<span class="tag ' + t[1] + '">' + esc(t[0]) + '</span>'; }).join(' ') + '<div class="kv" style="margin-top:8px"><span>Телефон</span><b>' + esc(c.phone) + '</b></div><div class="kv"><span>Покупки за всё время</span><b>' + esc(c.spent) + '</b></div></div>' +
+            '<div class="card"><h2>Автомобили</h2>' + c.cars.map(function (x) { return '<div class="kv"><b style="text-align:left">' + esc(x) + '</b></div>'; }).join('') + '</div>' +
+            '<div class="card"><h2>Рабочие листы</h2>' + c.sheets.map(function (s) { return '<div class="kv"><span>' + esc(s[0]) + '</span><span class="tag ' + s[2] + '">' + esc(s[1]) + '</span></div>'; }).join('') + '</div>';
+        byId('ui_page_foot').style.display = '';
+        byId('ui_page_foot').innerHTML = '<div class="actions"><button type="button" class="btn" id="ui_do" data-v="Написать">Написать</button><button type="button" class="btn primary" id="ui_do" data-v="Позвонить">Позвонить</button></div>';
+    }
+    // Открытая страница - запись в истории браузера: системная кнопка «Назад» закрывает её, а не уходит с сайта
+    function openPage(type, id) {
+        state.open = { type: type, id: id };
+        if (type === 'approval') { var a = approval(id); state.checks = (a.positions || []).map(function (p, i) { return a.chosen ? a.chosen[i] : true; }); drawApproval(); } else drawClient();
+        byId('ui_page_view').scrollTop = 0;
+        byId('ui_page').className = 'page on';
+        try { history.pushState({ page: true }, ''); } catch (e) { }
+    }
+    function hidePage() { state.open = null; byId('ui_page').className = 'page'; closeSheet(); draw(true); }
+    function back() { try { if (history.state && history.state.page) { history.back(); return; } } catch (e) { } hidePage(); }
+
+    // ===== Окно решения =====
+    function closeSheet() { byId('ui_ov').className = 'ov'; }
+    function openDecision(reject) {
+        var a = approval(state.open.id), total = (a.positions || []).length, on = state.checks.filter(Boolean).length;
+        if (!reject && total && !on) reject = true;
+        var partial = !reject && total && on < total, need = reject || partial;
+        state.decision = { reject: reject, partial: partial, need: need };
+        byId('ui_sheet').innerHTML = '<button type="button" class="close" id="ui_sheet_close">&times;</button><h3>' + (reject ? 'Отклонить' : partial ? 'Согласовать часть позиций' : 'Согласовать') + '</h3>' +
+            '<div class="muted" style="margin-bottom:10px">' + (partial ? 'Согласовано позиций: ' + on + ' из ' + total + '. Остальные станут платной рекомендацией.' : esc(a.title + ' · ' + a.client)) + '</div>' +
+            '<textarea class="inp" id="ui_comment" placeholder="' + (need ? 'Укажите причину' : 'Комментарий (не обязательно)') + '"></textarea><div class="err" id="ui_error"></div>' +
+            '<div class="actions"><button type="button" class="btn" id="ui_sheet_cancel">Отмена</button><button type="button" class="btn ' + (reject ? 'danger' : 'primary') + '" id="ui_confirm">' + (reject ? 'Отклонить' : 'Подтвердить') + '</button></div>';
+        byId('ui_ov').className = 'ov on';
+    }
+    function confirmDecision() {
+        var a = approval(state.open.id), d = state.decision, comment = byId('ui_comment').value.replace(/^\s+|\s+$/g, '');
+        if (d.need && !comment) { byId('ui_error').textContent = 'Напишите причину: её увидит автор'; return; }
+        a.decision = d.reject ? ['Отклонено', 'bad'] : d.partial ? ['Частично', 'warn'] : ['Согласовано', 'good'];
+        a.reason = comment; a.chosen = state.checks.slice();
+        closeSheet(); toast('Решение принято (демо)'); back();
+    }
+
+    // ===== Тема =====
+    function theme(value) {
+        document.documentElement.setAttribute('data-theme', value);
+        byId('ui_theme').innerHTML = svg(value === 'dark' ? 'sun' : 'moon');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', value === 'dark' ? '#1b2128' : '#ffffff');
+    }
+
+    // ===== Обработчики событий =====
+    document.addEventListener('click', function (e) {
+        var n = e.target;
+        if (n === byId('ui_ov')) { closeSheet(); return; }
+        while (n && n.nodeType === 1 && !n.id) n = n.parentNode;
+        if (!n || !n.id) return;
+        var id = n.id, v = n.getAttribute('data-v');
+        if (id === 'ui_tab') { state.tab = v; draw(); }
+        else if (id === 'ui_period') { state.period = v; state.picked = -1; draw(true); }
+        else if (id === 'ui_col') { state.picked = Number(v); draw(true); }
+        else if (id === 'ui_to_calls') { state.tab = 'control'; state.control = 'calls'; draw(); }
+        else if (id === 'ui_done') { state.done = v === '1'; draw(); }
+        else if (id === 'ui_kind') { state.kind = v; draw(true); }
+        else if (id === 'ui_approval') openPage('approval', Number(v));
+        else if (id === 'ui_client') openPage('client', Number(v));
+        else if (id === 'ui_control') { state.control = v; draw(true); }
+        else if (id === 'ui_pos') { state.checks[Number(v)] = !state.checks[Number(v)]; var top = byId('ui_page_view').scrollTop; drawApproval(); byId('ui_page_view').scrollTop = top; }
+        else if (id === 'ui_accept') openDecision(false);
+        else if (id === 'ui_reject') openDecision(true);
+        else if (id === 'ui_confirm') confirmDecision();
+        else if (id === 'ui_sheet_close' || id === 'ui_sheet_cancel') closeSheet();
+        else if (id === 'ui_back') back();
+        else if (id === 'ui_do') toast('«' + v + '» заработает после подключения к CRM');
+        else if (id === 'ui_theme') { var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; theme(next); try { localStorage.setItem('crm.phone.theme', next); } catch (x) { } }
+    });
+    document.addEventListener('input', function (e) { if (e.target.id === 'ui_search') { state.query = e.target.value; byId('ui_found').innerHTML = clientsList(); } });
+    window.addEventListener('popstate', function () { if (state.open) hidePage(); });
+
+    // ===== Инициализация =====
+    var logo = '', k, saved = 'light';
+    for (k = 0; k < 6; k++) logo += '<path fill="' + (k % 2 ? 'currentColor' : '#e5570f') + '" transform="rotate(' + (k * 60) + ' 43.06 41.66)" d="' + BLADE + '"/>';
+    byId('ui_logo').innerHTML = logo;
+    byId('ui_back').innerHTML = svg('back');
+    try { saved = localStorage.getItem('crm.phone.theme') === 'dark' ? 'dark' : 'light'; } catch (x) { }
+    theme(saved);
+    draw();
+})();
+</script>
+<style>
+.crm-dev-card{position:fixed;z-index:2147483000;display:none;width:270px;box-sizing:border-box;padding:12px 14px;border:1px solid #f2c94c;border-radius:12px;background:#fff;box-shadow:0 14px 34px rgba(35,48,60,.2);color:#333;font:12px/1.45 "Segoe UI",Arial,sans-serif;text-align:left;pointer-events:none;white-space:normal}
+.crm-dev-card.opened{display:block}
+.crm-dev-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:7px}
+.crm-dev-circle{display:block;width:30px;height:30px;margin-right:9px;border-radius:50%;background:#fff4d6;-webkit-flex:0 0 auto;flex:0 0 auto}
+.crm-dev-circle svg{display:block;width:16px;height:16px;margin:7px}
+.crm-dev-title{display:block;font-size:13px;font-weight:800;color:#1f2937}
+.crm-dev-name{display:block;font-size:11px;font-weight:700;color:#b45309}
+.crm-dev-text{color:#5b6b78}
+.crm-dev-badge{position:fixed;z-index:900;left:50%;bottom:14px;display:none;padding:7px 16px 7px 12px;border:1px solid #f2c94c;border-radius:999px;background:#fff4d6;box-shadow:0 4px 12px rgba(35,48,60,.14);color:#b45309;font:700 12px "Segoe UI",Arial,sans-serif;white-space:nowrap;cursor:help;-webkit-transform:translateX(-50%);transform:translateX(-50%)}
+.crm-dev-badge:hover{background:#ffebb0}
+.crm-dev-badge.opened{display:block}
+.crm-dev-badge svg{display:inline-block;width:13px;height:13px;margin-right:7px;vertical-align:-2px;pointer-events:none}
+</style>
+<script>
+(function () {
+    var LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+    var TEXT = 'Это предварительный вид: посмотреть можно, действия пока недоступны.';
+    var card = null, badge = null, current = null;
+
+    function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function make(id, cls) { var e = document.createElement('div'); e.id = id; e.className = cls; document.body.appendChild(e); return e; }
+    // Ближайший родитель (или сам элемент) с data-dev
+    function devOf(node) {
+        while (node && node.nodeType === 1 && node !== document.body) { if (node.getAttribute('data-dev')) return node; node = node.parentNode; }
+        return null;
+    }
+    function hide() { current = null; if (card) card.className = 'crm-dev-card'; }
+    // Окошко у элемента: справа (для левого меню) или снизу, при нехватке места - сверху; всегда в пределах окна
+    function show(el) {
+        if (!card) card = make('ui_crm_dev_card', 'crm-dev-card');
+        current = el;
+        card.innerHTML = '<div class="crm-dev-head"><span class="crm-dev-circle">' + LOCK + '</span><span><span class="crm-dev-title">Страница в разработке</span><span class="crm-dev-name">' +
+            esc(el.getAttribute('data-dev')) + '</span></span></div><div class="crm-dev-text">' + esc(el.getAttribute('data-dev-text') || TEXT) + '</div>';
+        card.className = 'crm-dev-card opened';
+        var r = el.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, vw = window.innerWidth, vh = window.innerHeight, x, y;
+        if (el.getAttribute('data-dev-side') === 'right' && r.right + 10 + w <= vw - 8) {
+            x = r.right + 10;
+            y = r.top + r.height / 2 - h / 2;
+        } else {
+            x = r.left + r.width / 2 - w / 2;
+            y = r.bottom + 10;
+            if (y + h > vh - 8) y = r.top - h - 10;
+        }
+        card.style.left = Math.round(Math.max(8, Math.min(x, vw - w - 8))) + 'px';
+        card.style.top = Math.round(Math.max(8, Math.min(y, vh - h - 8))) + 'px';
+    }
+    document.addEventListener('mouseover', function (e) {
+        var el = devOf(e.target);
+        if (el && el !== current) show(el); else if (!el && current) hide();
+    });
+    document.addEventListener('mouseout', function (e) { if (current && !e.relatedTarget) hide(); });
+    window.addEventListener('scroll', hide, true);
+
+    // Плашка внизу окна на странице под замком; пустое название - убрать
+    window.crmDevBadge = function (name) {
+        if (!badge) { if (!name) return; badge = make('ui_crm_dev_badge', 'crm-dev-badge'); }
+        hide();
+        if (!name) { badge.className = 'crm-dev-badge'; badge.removeAttribute('data-dev'); return; }
+        badge.setAttribute('data-dev', name);
+        badge.innerHTML = LOCK + 'В разработке: только просмотр';
+        badge.className = 'crm-dev-badge opened';
+    };
+})();
+</script>
+<script>
+// ===== Плавная прокрутка колесом =====
+(function () {
+    if (window.crmSmoothScrollBy) return;
+    var config = { time: 110 };
+
+    // Текущее время в миллисекундах
+    function now() { return window.performance && window.performance.now ? window.performance.now() : new Date().getTime(); }
+
+    // Следующий кадр: по requestAnimationFrame, а если кадры не приходят (окно скрыто, нагрузка) - по таймеру через 32 мс; срабатывает то, что раньше
+    function next(fn) {
+        var done = false, once = function () { if (done) return; done = true; fn(); };
+        if (window.requestAnimationFrame) window.requestAnimationFrame(once);
+        window.setTimeout(once, 32);
+    }
+
+    // Добавляет к цели прокрутки элемента delta пикселей и запускает (или продолжает) анимацию; цель накапливается, поэтому быстрые обороты колеса не теряются
+    function scrollBy(el, delta) {
+        var st = el.crmSmooth || (el.crmSmooth = { target: el.scrollTop, last: el.scrollTop, running: false, stamp: 0, idle: 0 });
+        var maxTop = el.scrollHeight - el.clientHeight;
+        // Анимация, которая давно не получала кадров, считается зависшей и запускается заново
+        if (st.running && now() - st.stamp > 250) st.running = false;
+        // Положение изменили иначе (ползунок, клавиатура, перерисовка списка): начинаем от текущего
+        if (!st.running || Math.abs(el.scrollTop - st.last) > 2) { st.target = el.scrollTop; st.last = el.scrollTop; }
+        st.target = Math.max(0, Math.min(maxTop, st.target + delta));
+        if (st.running) return;
+        st.running = true;
+        st.idle = 0;
+        st.stamp = now();
+        var frame = function () {
+            try {
+                var t = now(), dt = Math.min(64, Math.max(1, t - st.stamp)), cur = el.scrollTop, diff = st.target - cur;
+                st.stamp = t;
+                // Элемент убран из документа или положение изменили извне (ползунок): анимацию прекращаем
+                if (!el.parentNode || Math.abs(cur - st.last) > 2) { st.running = false; return; }
+                if (Math.abs(diff) < 1 || st.idle >= 3) { el.scrollTop = st.target; st.last = el.scrollTop; st.running = false; return; }
+                var step = diff * (1 - Math.exp(-dt / config.time));
+                if (Math.abs(step) < 1) step = diff > 0 ? Math.min(1, diff) : Math.max(-1, diff);
+                el.scrollTop = cur + step;
+                var after = el.scrollTop;
+                st.idle = Math.abs(after - cur) < 0.01 ? st.idle + 1 : 0;
+                st.last = after;
+                next(frame);
+            } catch (err) { st.running = false; }
+        };
+        next(frame);
+    }
+    window.crmSmoothScrollBy = scrollBy;
+
+    // Прокручивается ли элемент по вертикали: есть полоса прокрутки и содержимое больше видимой области
+    function scrollable(node) {
+        if (!node || node.nodeType !== 1 || node.scrollHeight <= node.clientHeight + 1) return false;
+        var overflowY = window.getComputedStyle ? window.getComputedStyle(node).overflowY : '';
+        return overflowY === 'auto' || overflowY === 'scroll';
+    }
+
+    // Параметры подписки: у document колесо по умолчанию пассивное (preventDefault не действует), поэтому где параметры поддерживаются, передаётся passive: false
+    var wheelOptions = false;
+    try {
+        var probe = Object.defineProperty({}, 'passive', { get: function () { wheelOptions = { passive: false }; return false; } });
+        window.addEventListener('crm-probe', null, probe);
+        window.removeEventListener('crm-probe', null, probe);
+    } catch (err) { wheelOptions = false; }
+    // Колесо над списком или блоком с прокруткой: прокрутка плавная, штатная отключается, чтобы она не мешала анимации; на границе прокручивается ближайший родитель, а если двигаться некуда - колесо просто гасится
+    document.addEventListener('wheel', function (e) {
+        if (e.defaultPrevented || e.ctrlKey || e.shiftKey) return;
+        var delta = typeof e.deltaY === 'number' ? e.deltaY : 0;
+        if (!delta) return;
+        if (e.deltaMode === 1) delta *= 40;
+        var node = e.target || e.srcElement, swallow = false;
+        while (node && node !== document.body && node !== document.documentElement) {
+            if (node.nodeType === 1 && node.getAttribute && node.getAttribute('data-native-scroll') === '1') return;
+            if (scrollable(node)) {
+                swallow = true;
+                var st = node.crmSmooth, base = st && st.running ? st.target : node.scrollTop, maxTop = node.scrollHeight - node.clientHeight;
+                if ((delta < 0 && base > 0) || (delta > 0 && base < maxTop)) { scrollBy(node, delta); e.preventDefault(); return; }
+            }
+            node = node.parentNode;
+        }
+        if (swallow) e.preventDefault();
+    }, wheelOptions);
+})();
+</script>
+</body>
+</html>
