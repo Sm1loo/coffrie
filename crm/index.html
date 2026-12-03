@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- CRM1C_UI_Телефон · версия 1.0 · 2026-12-03 · демонстрационный интерфейс CRM для телефона: данные вымышленные, с 1С не связан -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -12,9 +11,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<title>CRM Автопрестиж</title>
+<title>CRM автоцентра · демо</title>
 <style>
-/* ===== Переменные и базовые стили ===== */
 :root{--primary:#f05a28;--dark:#d43f11;--light:#ffebd6;--bg:#eef2f5;--card:#ffffff;--border:#dbe2e6;--soft:#edf1f3;--text:#1f2937;--text2:#475569;--muted:#707f8a;--good:#15803d;--good-bg:#e6f6ec;--warn:#92610a;--warn-bg:#fff4d6;--bad:#c83d2c;--bad-bg:#fde8e5;--bar:#f05a28;--track:#eef2f6;--hover:#fff8f4}
 [data-theme="dark"]{--primary:#f26a3d;--dark:#ff8a5c;--light:#3a2418;--bg:#12161b;--card:#1b2128;--border:#2c353f;--soft:#252d36;--text:#eef2f6;--text2:#c3ccd6;--muted:#8d9aa7;--good:#6fd391;--good-bg:#16301f;--warn:#f0c56a;--warn-bg:#33280f;--bad:#ff8d7e;--bad-bg:#3b1b17;--bar:#f26a3d;--track:#252d36;--hover:#222a33}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -25,7 +23,6 @@ button{cursor:pointer}
 button>*{pointer-events:none}
 svg{display:block}
 
-/* ===== Каркас: шапка, прокручиваемое содержимое, нижнее меню ===== */
 .app{display:flex;flex-direction:column;position:fixed;left:0;right:0;top:0;bottom:0;max-width:520px;margin:0 auto;background:var(--bg)}
 .top{display:flex;flex:0 0 auto;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;border-bottom:1px solid var(--border);background:var(--card)}
 .logo{width:30px;height:30px;margin-right:10px}
@@ -43,7 +40,6 @@ svg{display:block}
 .nav button.on,.nav button.on:hover{background:var(--light);color:var(--dark)}
 .badge{position:absolute;top:2px;left:50%;min-width:17px;margin-left:5px;padding:0 5px;border-radius:9px;background:var(--primary);color:#fff;font-size:10px;line-height:17px}
 
-/* ===== Общие элементы ===== */
 .seg{display:flex;margin-bottom:12px;padding:3px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
 .seg button{flex:1 1 0;padding:8px 4px;border:0;border-radius:9px;background:transparent;color:var(--text2);font-size:12px;font-weight:700}
 .seg button:hover{background:var(--hover);color:var(--dark)}
@@ -86,7 +82,6 @@ textarea.inp{height:76px;resize:none}
 .kv span{margin-right:12px;color:var(--muted)}
 .kv b{text-align:right}
 
-/* ===== Сводка: показатели и графики ===== */
 .hero b{display:block;margin:2px 0;font-size:30px;letter-spacing:-.5px}
 .delta{font-size:12px;font-weight:700}
 .delta.up{color:var(--good)}
@@ -111,7 +106,6 @@ button.tile:hover,button.tile:active{border-color:var(--primary);background:var(
 .track{height:8px;border-radius:4px;background:var(--track)}
 .track i{display:block;height:8px;border-radius:0 4px 4px 0;background:var(--bar)}
 
-/* ===== Страница поверх вкладок и окно подтверждения ===== */
 .page{display:none;flex-direction:column;position:absolute;left:0;right:0;top:0;bottom:0;z-index:20;background:var(--bg)}
 .page.on{display:flex}
 .page .view{padding-bottom:12px}
@@ -140,11 +134,11 @@ button.tile:hover,button.tile:active{border-color:var(--primary);background:var(
 <body>
 <div class="app">
     <div class="top">
-        <svg class="logo" id="ui_logo" viewBox="4.05 2.65 78 78" aria-hidden="true"></svg>
-        <h1>АВТОПРЕСТИЖ<small id="ui_subtitle"></small></h1>
+        <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#334155"/><path fill="#fff" d="M15 13h18l4 11H11z"/><rect x="9" y="22" width="30" height="12" rx="4" fill="#fff"/><rect x="12" y="32" width="6" height="6" rx="2" fill="#fff"/><rect x="30" y="32" width="6" height="6" rx="2" fill="#fff"/><path fill="#334155" d="M17 16h14l2.500 6h-19z"/><circle cx="15" cy="28" r="2.200" fill="#334155"/><circle cx="33" cy="28" r="2.200" fill="#334155"/><rect x="20" y="29" width="8" height="2" rx="1" fill="#334155"/></svg>
+        <h1>АВТОЦЕНТР<small id="ui_subtitle"></small></h1>
         <button type="button" class="icon-btn" id="ui_theme" title="Светлая / тёмная тема"></button>
     </div>
-    <div class="demo-line">Демонстрация: все люди, автомобили и цифры вымышленные</div>
+    <div class="demo-line">Демонстрация: все данные условные</div>
     <div class="view" id="ui_view"></div>
     <div class="nav" id="ui_nav"></div>
     <div class="page" id="ui_page">
@@ -156,51 +150,49 @@ button.tile:hover,button.tile:active{border-color:var(--primary);background:var(
     <div class="toast" id="ui_toast"></div>
 </div>
 <script>
-// ===== Данные страницы (вымышленные) =====
-var BLADE = 'M60.42 33.08C60.01 32.34 58.84 30.11 57.99 28.61C57.14 27.11 56.32 25.49 55.3 24.07C54.28 22.64 53.12 21.28 51.86 20.05C50.61 18.82 49.21 17.72 47.79 16.69C46.36 15.67 44.87 14.68 43.3 13.9C41.74 13.11 40.06 12.47 38.38 11.98C36.7 11.48 34.95 11.12 33.21 10.92C31.47 10.73 29.67 10.87 27.93 10.81C26.18 10.75 23.61 10.62 22.75 10.58C23.63 9.98 26.13 7.94 28.05 6.98C29.97 6.03 32.13 5.28 34.27 4.85C36.4 4.43 38.69 4.27 40.85 4.42C43.02 4.57 45.27 4.97 47.28 5.77C49.29 6.56 51.26 7.78 52.92 9.17C54.58 10.56 56.1 12.27 57.25 14.1C58.4 15.94 59.18 18.09 59.82 20.18C60.45 22.26 60.96 24.47 61.06 26.62C61.16 28.77 60.52 32.01 60.42 33.08Z';
 var PERIODS = {
-    today: { name: 'Сегодня', money: 1284000, prev: 1126000, orders: 14, leads: 37, conv: 28, missed: 4, labels: ['9', '11', '13', '15', '17', '19'], series: [96, 214, 318, 262, 289, 105],
-        funnel: [37, 24, 17, 11, 6], dirs: [412000, 590000, 238000, 44000] },
-    week: { name: 'Неделя', money: 8765000, prev: 9340000, orders: 86, leads: 231, conv: 31, missed: 11, labels: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], series: [1180, 1420, 1284, 1610, 1745, 986, 540],
-        funnel: [231, 162, 118, 79, 52], dirs: [2640000, 4110000, 1710000, 305000] },
-    month: { name: 'Месяц', money: 36420000, prev: 33180000, orders: 352, leads: 944, conv: 33, missed: 38, labels: ['1 нед', '2 нед', '3 нед', '4 нед'], series: [8120, 9430, 8765, 10105],
-        funnel: [944, 668, 497, 341, 233], dirs: [11200000, 17050000, 6890000, 1280000] }
+    today: { name: 'Сегодня', money: 1200000, prev: 1100000, orders: 14, leads: 37, conv: 28, missed: 4, labels: ['9', '11', '13', '15', '17', '19'], series: [90, 200, 300, 250, 260, 100],
+        funnel: [37, 24, 17, 11, 6], dirs: [400000, 550000, 210000, 40000] },
+    week: { name: 'Неделя', money: 8400000, prev: 8900000, orders: 86, leads: 230, conv: 31, missed: 11, labels: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'], series: [1200, 1400, 1300, 1500, 1600, 900, 500],
+        funnel: [230, 160, 120, 80, 50], dirs: [2500000, 4000000, 1600000, 300000] },
+    month: { name: 'Месяц', money: 36000000, prev: 33000000, orders: 350, leads: 940, conv: 33, missed: 38, labels: ['1 нед', '2 нед', '3 нед', '4 нед'], series: [8000, 9500, 8500, 10000],
+        funnel: [940, 670, 500, 340, 230], dirs: [11000000, 17000000, 6800000, 1200000] }
 };
 var FUNNEL = ['Обращения', 'Взяты в работу', 'Записаны или приехали', 'Заказ-наряд или договор', 'Сделка'];
-var DIRS = ['Сервис', 'Новые автомобили', 'Автомобили с пробегом', 'КСО: вознаграждение'];
-var MANAGERS = [['Менеджер А', 'Сервис', 24, 41], ['Менеджер Б', 'Сервис', 19, 33], ['Менеджер В', 'Новые', 9, 29], ['Менеджер Г', 'С пробегом', 7, 22]];
+var DIRS = ['Сервис', 'Новые автомобили', 'Автомобили с пробегом', 'Кредит и страхование'];
+var MANAGERS = [['Сотрудник 1', 'Сервис', 24, 40], ['Сотрудник 2', 'Сервис', 19, 33], ['Сотрудник 3', 'Новые', 9, 29], ['Сотрудник 4', 'С пробегом', 7, 22]];
 
 var KINDS = { warranty: ['Гарантия', 'warn'], discount: ['Скидка', 'bad'], buyout: ['Выкуп', ''], supply: ['Закупка', ''] };
 var APPROVALS = [
-    { id: 1, kind: 'warranty', title: 'Стук в передней подвеске', who: 'Мастер-приёмщик А', age: '2 ч', client: 'Комаров Илья', car: 'Haval Jolion, 38 420 км', sheet: 'РЛ00041', sum: 16300,
-        note: 'Люфт подшипника ступицы справа, гарантия до 150 000 км.', positions: [['Замена подшипника ступицы', 'работа', 4200], ['Подшипник ступицы', 'деталь, 1 шт.', 6800], ['Замена стоек стабилизатора', 'работа', 1900], ['Стойка стабилизатора', 'деталь, 2 шт.', 3400]] },
-    { id: 2, kind: 'warranty', title: 'Не включается мультимедиа', who: 'Мастер-приёмщик Б', age: '5 ч', client: 'Быстрова Анна', car: 'Chery Tiggo 7, 12 060 км', sheet: 'РЛ00047', sum: 41000,
-        note: 'Блок не реагирует после сброса, предохранители в норме.', positions: [['Диагностика мультимедиа', 'работа', 2400], ['Блок мультимедиа', 'деталь, 1 шт.', 38600]] },
-    { id: 3, kind: 'discount', title: 'Скидка 90 000 ₽ на новый автомобиль', who: 'Менеджер В', age: '40 мин', client: 'Тарасов Олег', car: 'Geely Atlas', sheet: 'НБ-0091', sum: 90000,
-        rows: [['Цена автомобиля', '2 650 000 ₽'], ['Запрошенная скидка', '90 000 ₽ (3,4 %)'], ['Лимит менеджера', '50 000 ₽'], ['Прибыль после скидки', '142 000 ₽']], note: 'Клиент сравнивает с другим салоном, берёт КАСКО и кредит.' },
-    { id: 4, kind: 'discount', title: 'Скидка 15 % на работы', who: 'Менеджер А', age: '1 ч', client: 'Зорина Вера', car: 'Kia Rio, 64 000 км', sheet: 'РЛ00052', sum: 2790,
-        rows: [['Работы', '18 600 ₽'], ['Скидка', '2 790 ₽ (15 %)'], ['Лимит менеджера', '10 %'], ['К оплате за работы', '15 810 ₽']], note: 'Повторный ремонт по жалобе клиента.' },
-    { id: 5, kind: 'buyout', title: 'Цена выкупа 940 000 ₽', who: 'Оценщик А', age: 'вчера', client: 'Орехов Максим', car: 'Volkswagen Polo 2019', sheet: 'ВК-0045', sum: 940000,
-        rows: [['Рыночная цена', '1 060 000 ₽'], ['Предлагаем клиенту', '940 000 ₽'], ['Подготовка к продаже', '31 000 ₽'], ['Ожидаемая прибыль', '89 000 ₽']], note: 'Один владелец, окрашено левое крыло.' },
-    { id: 6, kind: 'supply', title: 'Предоплата поставщику', who: 'Кладовщик А', age: '3 ч', client: 'Фадеев Игорь', car: 'Haval M6', sheet: 'РЛ00039', sum: 25350,
-        rows: [['Заказ поставщику', '84 500 ₽'], ['Предоплата 30 %', '25 350 ₽'], ['Срок поставки', '12.12.2026'], ['Внесено клиентом', '40 000 ₽']], note: 'Деталь под заказ, клиент предупреждён о сроке.' }
+    { id: 1, kind: 'warranty', title: 'Стук в передней подвеске', who: 'Мастер-приёмщик 1', age: '2 ч', client: 'Клиент 1', car: 'Кроссовер А, 38 000 км', sheet: 'Л-101', sum: 16000,
+        note: 'Люфт подшипника ступицы справа, автомобиль на гарантии.', positions: [['Замена подшипника ступицы', 'работа', 4000], ['Подшипник ступицы', 'деталь, 1 шт.', 7000], ['Замена стоек стабилизатора', 'работа', 2000], ['Стойка стабилизатора', 'деталь, 2 шт.', 3000]] },
+    { id: 2, kind: 'warranty', title: 'Не включается мультимедиа', who: 'Мастер-приёмщик 2', age: '5 ч', client: 'Клиент 2', car: 'Седан Б, 12 000 км', sheet: 'Л-102', sum: 40000,
+        note: 'Блок не реагирует после сброса, предохранители в норме.', positions: [['Диагностика мультимедиа', 'работа', 2000], ['Блок мультимедиа', 'деталь, 1 шт.', 38000]] },
+    { id: 3, kind: 'discount', title: 'Скидка 90 000 ₽ на новый автомобиль', who: 'Сотрудник 3', age: '40 мин', client: 'Клиент 3', car: 'Кроссовер В', sheet: 'Л-103', sum: 90000,
+        rows: [['Цена автомобиля', '2 500 000 ₽'], ['Запрошенная скидка', '90 000 ₽ (3,6 %)'], ['Лимит менеджера', '50 000 ₽'], ['Прибыль после скидки', '140 000 ₽']], note: 'Клиент сравнивает с другим салоном, берёт страховку и кредит.' },
+    { id: 4, kind: 'discount', title: 'Скидка 15 % на работы', who: 'Сотрудник 1', age: '1 ч', client: 'Клиент 4', car: 'Седан Г, 64 000 км', sheet: 'Л-104', sum: 3000,
+        rows: [['Работы', '20 000 ₽'], ['Скидка', '3 000 ₽ (15 %)'], ['Лимит менеджера', '10 %'], ['К оплате за работы', '17 000 ₽']], note: 'Повторный ремонт по жалобе клиента.' },
+    { id: 5, kind: 'buyout', title: 'Цена выкупа 900 000 ₽', who: 'Оценщик 1', age: 'вчера', client: 'Клиент 5', car: 'Хэтчбек Д, 2019 год', sheet: 'Л-105', sum: 900000,
+        rows: [['Рыночная цена', '1 000 000 ₽'], ['Предлагаем клиенту', '900 000 ₽'], ['Подготовка к продаже', '30 000 ₽'], ['Ожидаемая прибыль', '70 000 ₽']], note: 'Один владелец, окрашено левое крыло.' },
+    { id: 6, kind: 'supply', title: 'Предоплата поставщику', who: 'Кладовщик 1', age: '3 ч', client: 'Клиент 6', car: 'Кроссовер В', sheet: 'Л-106', sum: 24000,
+        rows: [['Заказ поставщику', '80 000 ₽'], ['Предоплата 30 %', '24 000 ₽'], ['Срок поставки', '7 дней'], ['Внесено клиентом', '40 000 ₽']], note: 'Деталь под заказ, клиент предупреждён о сроке.' }
 ];
 var CONTROL = {
-    calls: ['Пропущенные', 'Звонки без ответа, по которым ещё не перезвонили', [['Не определён', '+7 (900) 000-21-07 · 11:42', 'Сервис', 'bad', 'Позвонить'], ['Зорина Вера', '+7 (900) 000-04-13 · 10:15', 'Новые', 'bad', 'Позвонить'], ['Не определён', '+7 (900) 000-33-18 · 09:03', 'Сервис', 'bad', 'Позвонить'], ['Носков Артур', '+7 (900) 000-02-02 · вчера', 'С пробегом', 'bad', 'Позвонить']]],
-    risk: ['Лиды в риске', 'Высокая оценка вероятности сделки, а движения нет', [['Лаврова Инна', 'Тест-драйв, без контакта 3 дня · Менеджер В', '68 %', 'warn', 'Напомнить'], ['Гаврилов Пётр', 'Подбор авто, задача просрочена · Менеджер Г', '55 %', 'warn', 'Напомнить'], ['Денисов Роман', 'Ремонт ходовой, свободный лид · никто не взял', '47 %', 'bad', 'Назначить']]],
-    tasks: ['Задачи', 'Просроченные задачи по отделам', [['Подготовить расчёт КАСКО', 'КСО · Кредитный специалист А', '1 день', 'bad', 'Напомнить'], ['Перезвонить после ТО', 'Сервис · Менеджер Б', '2 дня', 'bad', 'Напомнить'], ['Оценить автомобиль по Trade-In', 'С пробегом · Оценщик А', '4 ч', 'warn', 'Напомнить']]],
-    stock: ['Склад', 'Что задерживает ремонт', [['РЛ00039 · Haval M6', 'Ждём поставку, срок 12.12', 'в срок', 'good', 'Открыть'], ['РЛ00044 · Kia Ceed', 'Поставка просрочена на 2 дня', 'просрочено', 'bad', 'Открыть'], ['РЛ00050 · Lada Vesta', 'Заявка на сборку не взята 3 ч', 'ждёт', 'warn', 'Напомнить']]],
+    calls: ['Пропущенные', 'Звонки без ответа, по которым ещё не перезвонили', [['Номер не определён', '+7 (000) 000-00-21 · 11:40', 'Сервис', 'bad', 'Позвонить'], ['Клиент 4', '+7 (000) 000-00-14 · 10:15', 'Новые', 'bad', 'Позвонить'], ['Номер не определён', '+7 (000) 000-00-22 · 09:00', 'Сервис', 'bad', 'Позвонить'], ['Клиент 8', '+7 (000) 000-00-18 · вчера', 'С пробегом', 'bad', 'Позвонить']]],
+    risk: ['Лиды в риске', 'Высокая оценка вероятности сделки, а движения нет', [['Клиент 2', 'Тест-драйв, без контакта 3 дня · Сотрудник 3', '70 %', 'warn', 'Напомнить'], ['Клиент 8', 'Подбор авто, задача просрочена · Сотрудник 4', '55 %', 'warn', 'Напомнить'], ['Клиент 6', 'Ремонт ходовой, свободный лид · никто не взял', '45 %', 'bad', 'Назначить']]],
+    tasks: ['Задачи', 'Просроченные задачи по отделам', [['Подготовить расчёт страховки', 'Кредит и страхование · Сотрудник 5', '1 день', 'bad', 'Напомнить'], ['Перезвонить после ТО', 'Сервис · Сотрудник 2', '2 дня', 'bad', 'Напомнить'], ['Оценить автомобиль по Trade-In', 'С пробегом · Оценщик 1', '4 ч', 'warn', 'Напомнить']]],
+    stock: ['Склад', 'Что задерживает ремонт', [['Л-106 · Кроссовер В', 'Ждём поставку, срок 7 дней', 'в срок', 'good', 'Открыть'], ['Л-108 · Седан Г', 'Поставка просрочена на 2 дня', 'просрочено', 'bad', 'Открыть'], ['Л-110 · Хэтчбек Д', 'Заявка на сборку не взята 3 ч', 'ждёт', 'warn', 'Напомнить']]],
     service: ['Сервис сегодня', 'Записи и заказ-наряды на сегодня', [['Записано автомобилей', '21, приехали 15', '71 %', '', ''], ['В работе', '9 заказ-нарядов', 'идёт', 'warn', ''], ['Выполнены, не выданы', '3 автомобиля', 'ждут', 'warn', ''], ['Загрузка цеха №1', '6 постов из 8', '75 %', 'good', '']]]
 };
 var CLIENTS = [
-    { name: 'Тарасов Олег', phone: '+7 (900) 000-00-91', tags: [['Постоянный клиент', 'good']], cars: ['Lada Vesta 2018 · К091КК163', 'Geely Atlas (оформляется)'], sheets: [['НБ-0091', 'Новые: смежные направления', 'warn'], ['КСО-0407', 'КСО: ждём документы', 'warn'], ['РЛ00031', 'Сервис: завершён', 'good']], spent: '184 600 ₽' },
-    { name: 'Комаров Илья', phone: '+7 (900) 000-00-98', tags: [['Новый клиент', 'warn']], cars: ['Haval Jolion · А098ВС163'], sheets: [['РЛ00041', 'Сервис: ждём согласование гарантии', 'warn'], ['НБ-0098', 'Новые: тест-драйв', '']], spent: '12 400 ₽' },
-    { name: 'Зорина Вера', phone: '+7 (900) 000-04-13', tags: [['Постоянный клиент', 'good']], cars: ['Kia Rio · В413ВС163'], sheets: [['РЛ00052', 'Сервис: в работе', 'warn'], ['КСО-0413', 'КСО: консультация', '']], spent: '96 200 ₽' },
-    { name: 'Миронова Елена', phone: '+7 (900) 000-00-83', tags: [['Выдача 06.12', 'good']], cars: ['Haval M6 (выдача)'], sheets: [['НБ-0083', 'Новые: выдача', 'good'], ['КСО-0388', 'КСО: подписание', 'good']], spent: '2 390 000 ₽' }
+    { name: 'Клиент 1', phone: '+7 (000) 000-00-11', tags: [['Новый клиент', 'warn']], cars: ['Кроссовер А · А001АА'], sheets: [['Л-101', 'Сервис: ждём согласование гарантии', 'warn'], ['Л-107', 'Новые: тест-драйв', '']], spent: '12 000 ₽' },
+    { name: 'Клиент 3', phone: '+7 (000) 000-00-13', tags: [['Постоянный клиент', 'good']], cars: ['Седан Б · А003АА', 'Кроссовер В (оформляется)'], sheets: [['Л-103', 'Новые: согласование условий', 'warn'], ['Л-109', 'Кредит: ждём документы', 'warn'], ['Л-091', 'Сервис: завершён', 'good']], spent: '185 000 ₽' },
+    { name: 'Клиент 4', phone: '+7 (000) 000-00-14', tags: [['Постоянный клиент', 'good']], cars: ['Седан Г · А004АА'], sheets: [['Л-104', 'Сервис: в работе', 'warn'], ['Л-111', 'Кредит: консультация', '']], spent: '96 000 ₽' },
+    { name: 'Клиент 7', phone: '+7 (000) 000-00-17', tags: [['Скоро выдача', 'good']], cars: ['Кроссовер Е (выдача)'], sheets: [['Л-112', 'Новые: выдача', 'good'], ['Л-113', 'Кредит: подписание', 'good']], spent: '2 400 000 ₽' }
 ];
 var IDEAS = [
     ['Уведомления на телефон', 'Новое согласование, пропущенный звонок, просрочка: сообщение приходит само'],
-    ['Фото приёмки и повреждений', 'Снимок с телефона сразу в рабочий лист; страница загрузки по QR уже есть'],
+    ['Фото приёмки и повреждений', 'Снимок с телефона сразу в рабочий лист'],
     ['Мои заказ-наряды (мастер)', 'Что в работе, отметка «выполнено», комментарий и фото'],
     ['Склад: сканер штрихкодов', 'Приёмка и сборка запчастей камерой телефона'],
     ['Запись клиента на сервис', 'Свободное время мастеров и запись по звонку на ходу'],
@@ -210,7 +202,6 @@ var IDEAS = [
 ];
 </script>
 <script>
-// ===== Основная логика =====
 (function () {
     var ICONS = {
         summary: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', approve: '<path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="4"/>', control: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
@@ -236,7 +227,6 @@ var IDEAS = [
     }
     function waiting() { return APPROVALS.filter(function (a) { return !a.decision; }); }
 
-    // ===== Экраны =====
     function summaryView() {
         var p = PERIODS[state.period], diff = (p.money - p.prev) / p.prev * 100, max = Math.max.apply(null, p.series), cols = '', i;
         for (i = 0; i < p.series.length; i++) cols += '<button type="button" class="col' + (state.picked === i ? ' on' : '') + '" id="ui_col" data-v="' + i + '">' + (p.series[i] === max ? '<em>' + group(p.series[i]) + '</em>' : '') + '<i style="height:' + Math.round(p.series[i] / max * 100) + 'px"></i></button>';
@@ -252,7 +242,7 @@ var IDEAS = [
     function approveView() {
         var list = APPROVALS.filter(function (a) { return !!a.decision === state.done && (state.kind === 'all' || a.kind === state.kind); });
         var count = function (k) { return waiting().filter(function (a) { return k === 'all' || a.kind === k; }).length; };
-        var filters = [['all', 'Все'], ['warranty', 'Гарантия (ИПГ)'], ['discount', 'Скидки'], ['buyout', 'Выкуп'], ['supply', 'Закупки']].map(function (f) { return [f[0], f[1] + (state.done ? '' : ' · ' + count(f[0]))]; });
+        var filters = [['all', 'Все'], ['warranty', 'Гарантия'], ['discount', 'Скидки'], ['buyout', 'Выкуп'], ['supply', 'Закупки']].map(function (f) { return [f[0], f[1] + (state.done ? '' : ' · ' + count(f[0]))]; });
         return seg('ui_done', [['0', 'Ждут решения'], ['1', 'Решённые']], state.done ? '1' : '0') + chips('ui_kind', filters, state.kind) +
             (list.length ? list.map(function (a) {
                 return '<button type="button" class="card" id="ui_approval" data-v="' + a.id + '"><div class="row"><span class="tag ' + KINDS[a.kind][1] + '">' + KINDS[a.kind][0] + '</span><span class="muted">' + a.age + '</span></div><div class="title">' + esc(a.title) + '</div><div class="muted">' + esc(a.client + ' · ' + a.car) + '</div>' +
@@ -273,7 +263,7 @@ var IDEAS = [
         });
         return found.length ? found.map(function (x) { return '<button type="button" class="card" id="ui_client" data-v="' + x[1] + '"><div class="title" style="margin-top:0">' + esc(x[0].name) + '</div><div class="muted">' + esc(x[0].phone + ' · ' + x[0].cars[0]) + '</div></button>'; }).join('') : '<div class="empty">Никого не нашлось</div>';
     }
-    function clientsView() { return '<input type="search" class="inp" id="ui_search" placeholder="Клиент, телефон, номер, лист" autocomplete="off" value="' + esc(state.query) + '" style="margin-bottom:10px"><div id="ui_found">' + clientsList() + '</div><div class="muted" style="margin-top:8px;text-align:center">Для примера: Тарасов, 000-04-13, НБ-0083</div>'; }
+    function clientsView() { return '<input type="search" class="inp" id="ui_search" placeholder="Клиент, телефон, номер, лист" autocomplete="off" value="' + esc(state.query) + '" style="margin-bottom:10px"><div id="ui_found">' + clientsList() + '</div><div class="muted" style="margin-top:8px;text-align:center">Для примера: Клиент 3, 000-00-14, Л-112</div>'; }
     function moreView() {
         return '<div class="muted" style="margin-bottom:10px">Что ещё может быть удобно с телефона. Эти разделы пока не сделаны.</div>' +
             IDEAS.map(function (x) { return '<button type="button" class="card" id="ui_idea" data-dev="' + esc(x[0]) + '" data-dev-text="' + esc(x[1]) + '"><div class="row"><div class="grow"><div class="title" style="margin-top:0">' + esc(x[0]) + '</div><div class="muted">' + esc(x[1]) + '</div></div>' + svg('lock', 'lock') + '</div></button>'; }).join('');
@@ -291,7 +281,6 @@ var IDEAS = [
         byId('ui_subtitle').textContent = name;
     }
 
-    // ===== Страницы согласования и клиента =====
     function approval(id) { return APPROVALS.filter(function (a) { return a.id === id; })[0]; }
     function drawApproval() {
         var a = approval(state.open.id), body = '<div class="card"><span class="tag ' + KINDS[a.kind][1] + '">' + KINDS[a.kind][0] + '</span><div class="title">' + esc(a.title) + '</div><div class="muted">' + esc(a.note) + '</div></div>' +
@@ -317,7 +306,6 @@ var IDEAS = [
         byId('ui_page_foot').style.display = '';
         byId('ui_page_foot').innerHTML = '<div class="actions"><button type="button" class="btn" id="ui_do" data-v="Написать">Написать</button><button type="button" class="btn primary" id="ui_do" data-v="Позвонить">Позвонить</button></div>';
     }
-    // Открытая страница - запись в истории браузера: системная кнопка «Назад» закрывает её, а не уходит с сайта
     function openPage(type, id) {
         state.open = { type: type, id: id };
         if (type === 'approval') { var a = approval(id); state.checks = (a.positions || []).map(function (p, i) { return a.chosen ? a.chosen[i] : true; }); drawApproval(); } else drawClient();
@@ -328,7 +316,6 @@ var IDEAS = [
     function hidePage() { state.open = null; byId('ui_page').className = 'page'; closeSheet(); draw(true); }
     function back() { try { if (history.state && history.state.page) { history.back(); return; } } catch (e) { } hidePage(); }
 
-    // ===== Окно решения =====
     function closeSheet() { byId('ui_ov').className = 'ov'; }
     function openDecision(reject) {
         var a = approval(state.open.id), total = (a.positions || []).length, on = state.checks.filter(Boolean).length;
@@ -349,7 +336,6 @@ var IDEAS = [
         closeSheet(); toast('Решение принято (демо)'); back();
     }
 
-    // ===== Тема =====
     function theme(value) {
         document.documentElement.setAttribute('data-theme', value);
         byId('ui_theme').innerHTML = svg(value === 'dark' ? 'sun' : 'moon');
@@ -357,7 +343,6 @@ var IDEAS = [
         if (meta) meta.setAttribute('content', value === 'dark' ? '#1b2128' : '#ffffff');
     }
 
-    // ===== Обработчики событий =====
     document.addEventListener('click', function (e) {
         var n = e.target;
         if (n === byId('ui_ov')) { closeSheet(); return; }
@@ -385,10 +370,7 @@ var IDEAS = [
     document.addEventListener('input', function (e) { if (e.target.id === 'ui_search') { state.query = e.target.value; byId('ui_found').innerHTML = clientsList(); } });
     window.addEventListener('popstate', function () { if (state.open) hidePage(); });
 
-    // ===== Инициализация =====
-    var logo = '', k, saved = 'light';
-    for (k = 0; k < 6; k++) logo += '<path fill="' + (k % 2 ? 'currentColor' : '#e5570f') + '" transform="rotate(' + (k * 60) + ' 43.06 41.66)" d="' + BLADE + '"/>';
-    byId('ui_logo').innerHTML = logo;
+    var saved = 'light';
     byId('ui_back').innerHTML = svg('back');
     try { saved = localStorage.getItem('crm.phone.theme') === 'dark' ? 'dark' : 'light'; } catch (x) { }
     theme(saved);
@@ -417,13 +399,11 @@ var IDEAS = [
 
     function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     function make(id, cls) { var e = document.createElement('div'); e.id = id; e.className = cls; document.body.appendChild(e); return e; }
-    // Ближайший родитель (или сам элемент) с data-dev
     function devOf(node) {
         while (node && node.nodeType === 1 && node !== document.body) { if (node.getAttribute('data-dev')) return node; node = node.parentNode; }
         return null;
     }
     function hide() { current = null; if (card) card.className = 'crm-dev-card'; }
-    // Окошко у элемента: справа (для левого меню) или снизу, при нехватке места - сверху; всегда в пределах окна
     function show(el) {
         if (!card) card = make('ui_crm_dev_card', 'crm-dev-card');
         current = el;
@@ -449,7 +429,6 @@ var IDEAS = [
     document.addEventListener('mouseout', function (e) { if (current && !e.relatedTarget) hide(); });
     window.addEventListener('scroll', hide, true);
 
-    // Плашка внизу окна на странице под замком; пустое название - убрать
     window.crmDevBadge = function (name) {
         if (!badge) { if (!name) return; badge = make('ui_crm_dev_badge', 'crm-dev-badge'); }
         hide();
@@ -461,28 +440,22 @@ var IDEAS = [
 })();
 </script>
 <script>
-// ===== Плавная прокрутка колесом =====
 (function () {
     if (window.crmSmoothScrollBy) return;
     var config = { time: 110 };
 
-    // Текущее время в миллисекундах
     function now() { return window.performance && window.performance.now ? window.performance.now() : new Date().getTime(); }
 
-    // Следующий кадр: по requestAnimationFrame, а если кадры не приходят (окно скрыто, нагрузка) - по таймеру через 32 мс; срабатывает то, что раньше
     function next(fn) {
         var done = false, once = function () { if (done) return; done = true; fn(); };
         if (window.requestAnimationFrame) window.requestAnimationFrame(once);
         window.setTimeout(once, 32);
     }
 
-    // Добавляет к цели прокрутки элемента delta пикселей и запускает (или продолжает) анимацию; цель накапливается, поэтому быстрые обороты колеса не теряются
     function scrollBy(el, delta) {
         var st = el.crmSmooth || (el.crmSmooth = { target: el.scrollTop, last: el.scrollTop, running: false, stamp: 0, idle: 0 });
         var maxTop = el.scrollHeight - el.clientHeight;
-        // Анимация, которая давно не получала кадров, считается зависшей и запускается заново
         if (st.running && now() - st.stamp > 250) st.running = false;
-        // Положение изменили иначе (ползунок, клавиатура, перерисовка списка): начинаем от текущего
         if (!st.running || Math.abs(el.scrollTop - st.last) > 2) { st.target = el.scrollTop; st.last = el.scrollTop; }
         st.target = Math.max(0, Math.min(maxTop, st.target + delta));
         if (st.running) return;
@@ -493,7 +466,6 @@ var IDEAS = [
             try {
                 var t = now(), dt = Math.min(64, Math.max(1, t - st.stamp)), cur = el.scrollTop, diff = st.target - cur;
                 st.stamp = t;
-                // Элемент убран из документа или положение изменили извне (ползунок): анимацию прекращаем
                 if (!el.parentNode || Math.abs(cur - st.last) > 2) { st.running = false; return; }
                 if (Math.abs(diff) < 1 || st.idle >= 3) { el.scrollTop = st.target; st.last = el.scrollTop; st.running = false; return; }
                 var step = diff * (1 - Math.exp(-dt / config.time));
@@ -509,21 +481,18 @@ var IDEAS = [
     }
     window.crmSmoothScrollBy = scrollBy;
 
-    // Прокручивается ли элемент по вертикали: есть полоса прокрутки и содержимое больше видимой области
     function scrollable(node) {
         if (!node || node.nodeType !== 1 || node.scrollHeight <= node.clientHeight + 1) return false;
         var overflowY = window.getComputedStyle ? window.getComputedStyle(node).overflowY : '';
         return overflowY === 'auto' || overflowY === 'scroll';
     }
 
-    // Параметры подписки: у document колесо по умолчанию пассивное (preventDefault не действует), поэтому где параметры поддерживаются, передаётся passive: false
     var wheelOptions = false;
     try {
         var probe = Object.defineProperty({}, 'passive', { get: function () { wheelOptions = { passive: false }; return false; } });
         window.addEventListener('crm-probe', null, probe);
         window.removeEventListener('crm-probe', null, probe);
     } catch (err) { wheelOptions = false; }
-    // Колесо над списком или блоком с прокруткой: прокрутка плавная, штатная отключается, чтобы она не мешала анимации; на границе прокручивается ближайший родитель, а если двигаться некуда - колесо просто гасится
     document.addEventListener('wheel', function (e) {
         if (e.defaultPrevented || e.ctrlKey || e.shiftKey) return;
         var delta = typeof e.deltaY === 'number' ? e.deltaY : 0;
